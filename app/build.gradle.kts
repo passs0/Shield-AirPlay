@@ -53,7 +53,10 @@ android {
 
     buildTypes {
         debug {
-            ndk { abiFilters += allAbis }
+            ndk {
+                abiFilters.clear()
+                abiFilters += "armeabi-v7a"
+            }
         }
         release {
             isMinifyEnabled = true

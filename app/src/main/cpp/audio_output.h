@@ -124,13 +124,10 @@ private:
             ->setContentType(oboe::ContentType::Music)
             ->setDataCallback(mCallbacks)
             ->setErrorCallback(mCallbacks);
-        if (mLowLatency) {
-            // game use case may enable extra latency optimizations
-            b.setPerformanceMode(oboe::PerformanceMode::LowLatency)->setUsage(oboe::Usage::Game);
-        } else {
-            // media use case may have better quality and lower power
-            b.setPerformanceMode(oboe::PerformanceMode::PowerSaving)->setUsage(oboe::Usage::Media);
-        }
+        // Force standard OpenSL ES mixer path to bypass broken AAudio MMAP on MediaTek TVs
+        b.setAudioApi(oboe::AudioApi::OpenSLES)
+            ->setPerformanceMode(oboe::PerformanceMode::None)
+            ->setUsage(oboe::Usage::Media);
         oboe::Result r = b.openStream(mStream);
         if (r != oboe::Result::OK) {
             mLog->error("Failed to open Oboe stream: %s", oboe::convertToText(r));
