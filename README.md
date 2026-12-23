@@ -5,8 +5,8 @@
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/platform-NVIDIA%20Shield%20%7C%20Android%20TV-blue" alt="Platform"/>
-  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-blue" alt="License"/></a>
+  <img src="https://img.shields.io/badge/NVIDIA%20Shield%20%7C%20Android%20TV-black?logo=android" alt="NVIDIA Shield | Android TV" />
+  <a href="LICENSE"><img src="https://img.shields.io/badge/license-GPL--3.0-green" alt="GPL-3.0 License" /></a>
 </p>
 
 ---
@@ -22,7 +22,7 @@
 
 Requires Android SDK, NDK, and `adb` (see [SHIELD_BUILD.md](SHIELD_BUILD.md) for toolchain details):
 
-```bash
+```zsh
 git clone --recurse-submodules https://github.com/passs0/Shield-AirPlay.git
 cd Shield-AirPlay
 ./gradlew assembleDebug
