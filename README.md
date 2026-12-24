@@ -23,7 +23,7 @@
 Requires Android SDK, NDK, and `adb` (see [SHIELD_BUILD.md](SHIELD_BUILD.md) for toolchain details):
 
 ```zsh
-git clone --recurse-submodules https://github.com/passs0/Shield-AirPlay.git
+git clone --recurse-submodules https://github.com/passs0/shield-airplay.git
 cd Shield-AirPlay
 ./gradlew assembleDebug
 adb connect <TV_IP>
