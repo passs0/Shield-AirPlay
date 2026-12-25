@@ -13,30 +13,31 @@
 
 ## What it does
 
-- **4K video & mirroring:** AirPlay URL/HLS playback with frame-rate matching, H.264/HEVC screen mirroring, optional HDR passthrough, GLES Contrast-Adaptive Sharpening, and Stats HUD.
-- **Music & TV UX:** AAC/ALAC audio lounge mode, D-pad navigation, Picture-in-Picture, OLED pixel shift, PIN protection, and automatic mDNS discovery recovery.
-- **MediaTek TV audio fix (fork):** Forces Oboe onto the standard `OpenSLES` mixer path (`PerformanceMode::None`, `Usage::Media`) in [audio_output.h](app/src/main/cpp/audio_output.h) to bypass broken AAudio MMAP on MediaTek-based Android/Google TVs.
-- **32-bit ARM debug builds (fork):** Restricts debug NDK `abiFilters` to `armeabi-v7a` in [build.gradle.kts](app/build.gradle.kts) for faster local builds targeting 32-bit TV hardware.
+- **4K video casting:** AirPlay URL and HLS playback with automatic frame-rate matching (`24p`/`25p`/`50p`/`60p`), live subtitles, audio track switching, fast-start buffering, and TV-remote controls.
+- **Screen mirroring:** Mirror iPhone, iPad, and Mac screens with H.264/HEVC hardware decoding, optional HDR passthrough, contrast-adaptive sharpening, and a live stream stats overlay.
+- **Music & TV experience:** AAC and ALAC audio with a fullscreen artwork lounge mode, D-pad navigation, Picture-in-Picture, OLED pixel shift, light and dark themes, optional 4-digit PIN protection, and automatic discovery recovery.
+- **MediaTek TV audio fix (fork):** Routes audio through the standard Android mixer path instead of low-latency direct output so audio plays reliably on MediaTek-based Android and Google TVs.
+- **32-bit ARM debug builds (fork):** Targets 32-bit ARM in debug builds for faster local compilation on 32-bit TV hardware, while release builds bundle both 32-bit and 64-bit ARM.
 
 ## Install
 
-Requires Android SDK, NDK, and `adb` (see [SHIELD_BUILD.md](SHIELD_BUILD.md) for toolchain details):
+Requires Android SDK, NDK, CMake, JDK 21, and `adb` (see [SHIELD_BUILD.md](SHIELD_BUILD.md) for the pinned toolchain and signed release builds):
 
 ```zsh
 git clone --recurse-submodules https://github.com/passs0/shield-airplay.git
-cd Shield-AirPlay
+cd shield-airplay
 ./gradlew assembleDebug
 adb connect <TV_IP>
 adb install -r app/build/outputs/apk/debug/app-debug.apk
 ```
 
-Open **Shield AirPlay**, grant **Display over other apps** if you want incoming casts to open automatically, and cast or mirror from an Apple device on the same LAN. DRM-protected video and AirPlay 2 multi-room audio are not supported.
+Open **Shield AirPlay**, grant **Display over other apps** if you want incoming casts to open automatically, and cast or mirror from an Apple device on the same local network. DRM-protected video and AirPlay 2 multi-room audio are not supported.
 
 ## Credits
 
 - Forked from [ebreen/shield-airplay](https://github.com/ebreen/shield-airplay).
 - Built on [jqssun/android-airplay-server](https://github.com/jqssun/android-airplay-server), [UxPlay](https://github.com/FDH2/UxPlay), [FFmpeg](https://ffmpeg.org), [libplist](https://github.com/libimobiledevice/libplist), and [Next Player](https://github.com/anilbeesetti/nextplayer).
-- Built with [Google Antigravity](https://antigravity.google) — MediaTek OpenSL ES audio fix and `armeabi-v7a` debug build configuration, steered and tested by hand.
+- Built with [Google Antigravity](https://antigravity.google) — MediaTek audio output fix and 32-bit ARM debug build configuration on top of upstream Shield AirPlay, steered and tested by hand.
 
 ## License
 
